@@ -1,0 +1,19 @@
+{
+  "off": {
+    "requested": "qwen/qwen4-35b-a3b",
+    "reasoning_effort": "off",
+    "status": 400,
+    "parameter": "reasoning_effort"
+  },
+  "none": {
+    "requested": "qwen/qwen4-35b-a3b",
+    "reasoning_effort": "none",
+    "status": 200,
+    "reported": "qwen/qwen4-35b-a3b"
+  },
+  "extra": {
+    "requested": "qwen4-35b-a3b-dflash2",
+    "status": 200,
+    "reported": "qwen/qwen4-35b-a3b"
+  }
+}

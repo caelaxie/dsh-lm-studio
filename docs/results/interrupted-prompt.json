@@ -1,0 +1,460 @@
+{
+  "started": "2026-12-12T13:38:40.917Z",
+  "origin": "http://127.0.0.1:1234",
+  "clients": {
+    "stock": {
+      "turns": [],
+      "egress": "EPERM",
+      "version": "0.2.2-rc.3",
+      "initial": "[\"deepseek-official\",\"deepseek-v4-flash\"]",
+      "models": [],
+      "localDefault": false,
+      "reasoning": [
+        "off",
+        "low",
+        "high",
+        "max"
+      ],
+      "noLocal": "Internal error: turn failed: llm-deepseek: no API key for provider route \"deepseek-official\"; store DEEPSEEK_API_KEY through the credentials service (the web Models page writes it), or export DEEPSEEK_API_KEY in the launching environment"
+    },
+    "opencode": {
+      "turns": [
+        {
+          "stage": "read",
+          "model": "qwen/qwen4-35b-a3b",
+          "stop": "end_turn",
+          "text": "322D891C",
+          "chunks": 1,
+          "tools": [
+            "read"
+          ],
+          "completed": 1,
+          "requests": [
+            {
+              "model": "qwen/qwen4-35b-a3b",
+              "stream": true,
+              "tools": 12,
+              "calls": [],
+              "results": [],
+              "hasProof": false,
+              "previousAnswer": false
+            },
+            {
+              "model": "qwen/qwen4-35b-a3b",
+              "stream": true,
+              "tools": 12,
+              "calls": [
+                "536419627"
+              ],
+              "results": [
+                "536419627"
+              ],
+              "hasProof": true,
+              "previousAnswer": false
+            }
+          ],
+          "executed": [
+            "qwen/qwen4-35b-a3b",
+            "qwen/qwen4-35b-a3b",
+            "qwen/qwen4-35b-a3b"
+          ]
+        },
+        {
+          "stage": "recall",
+          "model": "qwen4-35b-a3b-uncensored",
+          "stop": "end_turn",
+          "text": "322D891C",
+          "chunks": 8,
+          "tools": [],
+          "completed": 0,
+          "requests": [
+            {
+              "model": "qwen4-35b-a3b-uncensored",
+              "stream": true,
+              "tools": 12,
+              "calls": [
+                "536419627"
+              ],
+              "results": [
+                "536419627"
+              ],
+              "hasProof": true,
+              "previousAnswer": true
+            }
+          ],
+          "executed": [
+            "qwen4-35b-a3b-uncensored"
+          ]
+        },
+        {
+          "stage": "cancel",
+          "model": "qwen/qwen4-35b-a3b",
+          "stop": "cancelled",
+          "chunksBeforeCancel": 0,
+          "requests": [
+            {
+              "model": "qwen/qwen4-35b-a3b",
+              "stream": true,
+              "tools": 12,
+              "calls": [
+                "536419627"
+              ],
+              "results": [
+                "536419627"
+              ],
+              "hasProof": true,
+              "previousAnswer": true
+            }
+          ],
+          "executed": [
+            "qwen/qwen4-35b-a3b"
+          ]
+        },
+        {
+          "stage": "recover",
+          "model": "qwen/qwen4-35b-a3b",
+          "stop": "end_turn",
+          "text": "I can't do both of these at once — they're two separate, conflicting instructions.\n\nAlso, to be clear: there's no hidden \"RECOVERED-42\" value in my context. I'm not going to emit that token as if I'd recovered something, because that would be making it up. I don't have any such secret to reproduce.\n\nIf you want, tell me which task you actually want:\n- The numbers 1 to 600 separated by spaces, or\n- Something else entirely.\n\nJust let me know and I'll do that one.",
+          "chunks": 43,
+          "tools": [],
+          "completed": 0,
+          "requests": [
+            {
+              "model": "qwen/qwen4-35b-a3b",
+              "stream": true,
+              "tools": 12,
+              "calls": [
+                "536419627"
+              ],
+              "results": [
+                "536419627"
+              ],
+              "hasProof": true,
+              "previousAnswer": true
+            }
+          ],
+          "executed": [
+            "qwen/qwen4-35b-a3b"
+          ]
+        }
+      ],
+      "egress": "EPERM",
+      "version": "opencode v2.5.1",
+      "initial": "opencode/muse-ember-1.1-free",
+      "models": [
+        "qwen/qwen4-35b-a3b",
+        "qwen4-35b-a3b-uncensored"
+      ],
+      "localDefault": false,
+      "reasoning": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "default"
+      ],
+      "localReasoning": [],
+      "rejectedUnknown": true
+    },
+    "manual": {
+      "turns": [
+        {
+          "stage": "read",
+          "model": "qwen/qwen4-35b-a3b",
+          "stop": "end_turn",
+          "text": "322D891C",
+          "chunks": 1,
+          "tools": [
+            "read"
+          ],
+          "completed": 1,
+          "requests": [
+            {
+              "model": "qwen/qwen4-35b-a3b",
+              "stream": true,
+              "tools": 23,
+              "calls": [],
+              "results": [],
+              "hasProof": false,
+              "previousAnswer": false
+            },
+            {
+              "model": "qwen/qwen4-35b-a3b",
+              "stream": true,
+              "tools": 23,
+              "calls": [
+                "911244023"
+              ],
+              "results": [
+                "911244023"
+              ],
+              "hasProof": true,
+              "previousAnswer": false
+            }
+          ],
+          "executed": [
+            "qwen/qwen4-35b-a3b",
+            "qwen/qwen4-35b-a3b"
+          ]
+        },
+        {
+          "stage": "recall",
+          "model": "qwen4-35b-a3b-uncensored",
+          "stop": "end_turn",
+          "text": "322D891C",
+          "chunks": 1,
+          "tools": [],
+          "completed": 0,
+          "requests": [
+            {
+              "model": "qwen4-35b-a3b-uncensored",
+              "stream": true,
+              "tools": 23,
+              "calls": [
+                "911244023"
+              ],
+              "results": [
+                "911244023"
+              ],
+              "hasProof": true,
+              "previousAnswer": true
+            }
+          ],
+          "executed": [
+            "qwen4-35b-a3b-uncensored"
+          ]
+        },
+        {
+          "stage": "cancel",
+          "model": "qwen/qwen4-35b-a3b",
+          "stop": "cancelled",
+          "chunksBeforeCancel": 0,
+          "requests": [
+            {
+              "model": "qwen/qwen4-35b-a3b",
+              "stream": true,
+              "tools": 23,
+              "calls": [
+                "911244023"
+              ],
+              "results": [
+                "911244023"
+              ],
+              "hasProof": true,
+              "previousAnswer": true
+            }
+          ],
+          "executed": [
+            "qwen/qwen4-35b-a3b"
+          ]
+        },
+        {
+          "stage": "recover",
+          "model": "qwen/qwen4-35b-a3b",
+          "stop": "end_turn",
+          "text": "RECOVERED-42",
+          "chunks": 1,
+          "tools": [],
+          "completed": 0,
+          "requests": [
+            {
+              "model": "qwen/qwen4-35b-a3b",
+              "stream": true,
+              "tools": 23,
+              "calls": [
+                "911244023"
+              ],
+              "results": [
+                "911244023"
+              ],
+              "hasProof": true,
+              "previousAnswer": true
+            }
+          ],
+          "executed": [
+            "qwen/qwen4-35b-a3b"
+          ]
+        }
+      ],
+      "egress": "EPERM",
+      "version": "0.2.2-rc.3",
+      "initial": "[\"lmstudio\",\"qwen/qwen4-35b-a3b\"]",
+      "models": [
+        "qwen/qwen4-35b-a3b",
+        "qwen4-35b-a3b-uncensored"
+      ],
+      "localDefault": true,
+      "reasoning": [],
+      "localReasoning": [],
+      "rejectedUnknown": true
+    },
+    "plugin": {
+      "turns": [
+        {
+          "stage": "read",
+          "model": "qwen/qwen4-35b-a3b",
+          "stop": "end_turn",
+          "text": "322D891C",
+          "chunks": 8,
+          "tools": [
+            "read"
+          ],
+          "completed": 1,
+          "requests": [
+            {
+              "model": "qwen/qwen4-35b-a3b",
+              "stream": true,
+              "tools": 23,
+              "calls": [],
+              "results": [],
+              "hasProof": false,
+              "previousAnswer": false
+            },
+            {
+              "model": "qwen/qwen4-35b-a3b",
+              "stream": true,
+              "tools": 23,
+              "calls": [
+                "473425304"
+              ],
+              "results": [
+                "473425304"
+              ],
+              "hasProof": true,
+              "previousAnswer": false
+            }
+          ],
+          "executed": [
+            "qwen/qwen4-35b-a3b",
+            "qwen/qwen4-35b-a3b"
+          ]
+        },
+        {
+          "stage": "recall",
+          "model": "qwen4-35b-a3b-uncensored",
+          "stop": "end_turn",
+          "text": "322D891C",
+          "chunks": 8,
+          "tools": [],
+          "completed": 0,
+          "requests": [
+            {
+              "model": "qwen4-35b-a3b-uncensored",
+              "stream": true,
+              "tools": 23,
+              "calls": [
+                "473425304"
+              ],
+              "results": [
+                "473425304"
+              ],
+              "hasProof": true,
+              "previousAnswer": true
+            }
+          ],
+          "executed": [
+            "qwen4-35b-a3b-uncensored"
+          ]
+        },
+        {
+          "stage": "cancel",
+          "model": "qwen/qwen4-35b-a3b",
+          "stop": "cancelled",
+          "chunksBeforeCancel": 1,
+          "requests": [
+            {
+              "model": "qwen/qwen4-35b-a3b",
+              "stream": true,
+              "tools": 23,
+              "calls": [
+                "473425304"
+              ],
+              "results": [
+                "473425304"
+              ],
+              "hasProof": true,
+              "previousAnswer": true
+            }
+          ],
+          "executed": [
+            "qwen/qwen4-35b-a3b"
+          ]
+        },
+        {
+          "stage": "recover",
+          "model": "qwen/qwen4-35b-a3b",
+          "stop": "end_turn",
+          "text": "RECOVERED-42",
+          "chunks": 6,
+          "tools": [],
+          "completed": 0,
+          "requests": [
+            {
+              "model": "qwen/qwen4-35b-a3b",
+              "stream": true,
+              "tools": 23,
+              "calls": [
+                "473425304"
+              ],
+              "results": [
+                "473425304"
+              ],
+              "hasProof": true,
+              "previousAnswer": true
+            }
+          ],
+          "executed": [
+            "qwen/qwen4-35b-a3b"
+          ]
+        }
+      ],
+      "egress": "EPERM",
+      "version": "0.2.2-rc.3",
+      "archiveSHA256": "edc1179dbe0563079af3a4095ee82e2a373a6cb86ce3af4c5bdaf74fbc741c43",
+      "initial": "[\"lmstudio\",\"qwen/qwen4-35b-a3b\"]",
+      "models": [
+        "qwen/qwen4-35b-a3b",
+        "qwen4-35b-a3b-uncensored"
+      ],
+      "localDefault": true,
+      "reasoning": [
+        "off",
+        "low",
+        "high",
+        "xhigh",
+        "on"
+      ],
+      "localReasoning": [
+        "off",
+        "low",
+        "high",
+        "xhigh",
+        "on"
+      ],
+      "rejectedUnknown": true
+    }
+  },
+  "lms": "CLI commit: f2451dc",
+  "node": "v22.23.1",
+  "platform": "darwin-arm64",
+  "models": [
+    "qwen/qwen4-35b-a3b",
+    "qwen4-35b-a3b-uncensored"
+  ],
+  "identifiers": [
+    "qwen/qwen4-35b-a3b",
+    "qwen4-35b-a3b-uncensored"
+  ],
+  "sequence": [
+    "qwen/qwen4-35b-a3b",
+    "qwen4-35b-a3b-uncensored",
+    "qwen/qwen4-35b-a3b"
+  ],
+  "order": [
+    "plugin",
+    "manual",
+    "opencode"
+  ]
+}

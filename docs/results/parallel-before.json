@@ -1,0 +1,128 @@
+{
+  "origin": "http://127.0.0.1:1234",
+  "model": "qwen/qwen4-35b-a3b",
+  "started": "2026-12-12T14:39:57.145Z",
+  "batches": [
+    {
+      "loadedBefore": [],
+      "answers": [
+        "C205AACF",
+        "7665D17B"
+      ],
+      "outputs": [
+        {
+          "stop": "end_turn",
+          "text": "C205AACF",
+          "chunks": 6,
+          "tools": []
+        },
+        {
+          "stop": "end_turn",
+          "text": "7665D17B",
+          "chunks": 8,
+          "tools": []
+        }
+      ],
+      "requests": [
+        {
+          "model": "qwen/qwen4-35b-a3b",
+          "stream": true,
+          "tools": 23,
+          "loggedBodySHA256": "a6951d39974be4eb4a8df6a4a941c83663619a5d2fa0695e66e833df94e5e25c",
+          "receivedAfterMs": 48,
+          "userContainsProof": true,
+          "calls": [],
+          "results": [],
+          "hasProof": false,
+          "previousAnswer": false
+        },
+        {
+          "model": "qwen/qwen4-35b-a3b",
+          "stream": true,
+          "tools": 23,
+          "loggedBodySHA256": "9511afbd856b671dfbf585bfb373bb921208c01f2fc39c02b2df3119b2df7981",
+          "receivedAfterMs": 50,
+          "userContainsProof": false,
+          "calls": [],
+          "results": [],
+          "hasProof": false,
+          "previousAnswer": false
+        },
+        {
+          "model": "qwen/qwen4-35b-a3b",
+          "stream": true,
+          "tools": 23,
+          "loggedBodySHA256": "9511afbd856b671dfbf585bfb373bb921208c01f2fc39c02b2df3119b2df7981",
+          "receivedAfterMs": 293,
+          "userContainsProof": false,
+          "calls": [],
+          "results": [],
+          "hasProof": false,
+          "previousAnswer": false
+        }
+      ],
+      "executed": [
+        "qwen/qwen4-35b-a3b",
+        "qwen/qwen4-35b-a3b"
+      ],
+      "extraAttempts": 1
+    },
+    {
+      "loadedBefore": [
+        "qwen/qwen4-35b-a3b"
+      ],
+      "answers": [
+        "E12AB5AF",
+        "7F2783E6"
+      ],
+      "outputs": [
+        {
+          "stop": "end_turn",
+          "text": "E12AB5AF",
+          "chunks": 6,
+          "tools": []
+        },
+        {
+          "stop": "end_turn",
+          "text": "7F2783E6",
+          "chunks": 8,
+          "tools": []
+        }
+      ],
+      "requests": [
+        {
+          "model": "qwen/qwen4-35b-a3b",
+          "stream": true,
+          "tools": 23,
+          "loggedBodySHA256": "b6256acd100ef222fa7f8f09d4493994ff47b18f2ef5c40dd00cda4018944685",
+          "receivedAfterMs": 32,
+          "userContainsProof": true,
+          "calls": [],
+          "results": [],
+          "hasProof": false,
+          "previousAnswer": false
+        },
+        {
+          "model": "qwen/qwen4-35b-a3b",
+          "stream": true,
+          "tools": 23,
+          "loggedBodySHA256": "762a051daba10e53d8189155eb96038f9e2cf6bb539d97f335dbffe537c97889",
+          "receivedAfterMs": 53,
+          "userContainsProof": false,
+          "calls": [],
+          "results": [],
+          "hasProof": false,
+          "previousAnswer": false
+        }
+      ],
+      "executed": [
+        "qwen/qwen4-35b-a3b",
+        "qwen/qwen4-35b-a3b"
+      ],
+      "extraAttempts": 0
+    }
+  ],
+  "archiveSHA256": "310191a5b9bd932ad853635cd8e095b161dba20cafa1da447d8d5c79de74320f",
+  "passed": true,
+  "finished": "2026-12-12T14:40:44.469Z"
+}

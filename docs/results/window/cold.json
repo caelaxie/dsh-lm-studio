@@ -1,0 +1,408 @@
+{
+  "origin": "http://127.0.0.1:1234",
+  "runs": {
+    "opencode": {
+      "started": "2026-12-12T16:11:01.280Z",
+      "origin": "http://127.0.0.1:1234",
+      "clients": {
+        "opencode": {
+          "turns": [
+            {
+              "stage": "read",
+              "model": "qwen/qwen4-35b-a3b",
+              "stop": "end_turn",
+              "text": "D69FBF05",
+              "chunks": 1,
+              "context": 262144,
+              "tools": [
+                "read"
+              ],
+              "completed": 1,
+              "requests": [
+                {
+                  "model": "qwen/qwen4-35b-a3b",
+                  "stream": true,
+                  "tools": 12,
+                  "loggedBodySHA256": "1b8edf58d365c5a1d05b68f09ceb9c60390be789e1df989377741654109f8a59",
+                  "receivedAfterMs": 26,
+                  "userContainsProof": false,
+                  "calls": [],
+                  "results": [],
+                  "hasProof": false,
+                  "previousAnswer": false
+                },
+                {
+                  "model": "qwen/qwen4-35b-a3b",
+                  "stream": true,
+                  "tools": 12,
+                  "loggedBodySHA256": "1b8edf58d365c5a1d05b68f09ceb9c60390be789e1df989377741654109f8a59",
+                  "receivedAfterMs": 2101,
+                  "userContainsProof": false,
+                  "calls": [],
+                  "results": [],
+                  "hasProof": false,
+                  "previousAnswer": false
+                },
+                {
+                  "model": "qwen/qwen4-35b-a3b",
+                  "stream": true,
+                  "tools": 12,
+                  "loggedBodySHA256": "7063ee3aa091d2d102bde40f00fcb1e9a0cd449ee7a35fa631dabd22e4edcd76",
+                  "receivedAfterMs": 31503,
+                  "userContainsProof": false,
+                  "calls": [
+                    "270312583"
+                  ],
+                  "results": [
+                    "270312583"
+                  ],
+                  "hasProof": true,
+                  "previousAnswer": false
+                }
+              ],
+              "executed": [
+                "qwen/qwen4-35b-a3b",
+                "qwen/qwen4-35b-a3b",
+                "qwen/qwen4-35b-a3b"
+              ]
+            }
+          ],
+          "egress": "EPERM",
+          "externalWrite": "EPERM",
+          "version": "opencode v2.5.1",
+          "initial": "opencode/muse-ember-1.1-free",
+          "models": [
+            "qwen/qwen4-35b-a3b",
+            "qwen4-35b-a3b-uncensored"
+          ],
+          "localDefault": false,
+          "reasoning": [
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "default"
+          ],
+          "selections": [
+            {
+              "model": "qwen/qwen4-35b-a3b",
+              "reasoning": []
+            }
+          ]
+        }
+      },
+      "lms": "CLI commit: f2451dc",
+      "node": "v22.23.1",
+      "platform": "darwin-arm64",
+      "fileValue": "D69FBF05",
+      "models": [
+        "qwen/qwen4-35b-a3b",
+        "qwen4-35b-a3b-uncensored"
+      ],
+      "identifiers": [
+        "qwen/qwen4-35b-a3b",
+        "qwen4-35b-a3b-uncensored"
+      ],
+      "artifacts": {
+        "qwen4-35b-a3b-uncensored": {
+          "format": "gguf",
+          "bytes": 60305533120,
+          "quantization": "Q8_0",
+          "maxContext": 1048576
+        },
+        "qwen/qwen4-35b-a3b": {
+          "format": "mlx",
+          "bytes": 59897108326,
+          "quantization": "8bit",
+          "maxContext": 1048576
+        }
+      },
+      "sequence": [
+        "qwen/qwen4-35b-a3b"
+      ],
+      "nativeReasoning": {
+        "qwen/qwen4-35b-a3b": [
+          "off",
+          "low",
+          "high",
+          "xhigh",
+          "on"
+        ],
+        "qwen4-35b-a3b-uncensored": [
+          "off",
+          "on"
+        ]
+      },
+      "loadedBefore": [],
+      "extraInitialAttempts": 1,
+      "finished": "2026-12-12T16:12:33.772Z",
+      "passed": true
+    },
+    "manual": {
+      "started": "2026-12-12T16:12:35.290Z",
+      "origin": "http://127.0.0.1:1234",
+      "clients": {
+        "manual": {
+          "turns": [
+            {
+              "stage": "read",
+              "model": "qwen/qwen4-35b-a3b",
+              "stop": "end_turn",
+              "text": "2501A427",
+              "chunks": 1,
+              "context": 262144,
+              "tools": [
+                "read"
+              ],
+              "completed": 1,
+              "requests": [
+                {
+                  "model": "qwen/qwen4-35b-a3b",
+                  "stream": true,
+                  "tools": 23,
+                  "loggedBodySHA256": "da5bc263fee937dcc81718fe2cf9d64908ccb75a3de5ef33ba96811ca66284a9",
+                  "receivedAfterMs": 77,
+                  "userContainsProof": false,
+                  "calls": [],
+                  "results": [],
+                  "hasProof": false,
+                  "previousAnswer": false
+                },
+                {
+                  "model": "qwen/qwen4-35b-a3b",
+                  "stream": true,
+                  "tools": 23,
+                  "loggedBodySHA256": "e246a4542a3e1b72f9a65d208a893e96c1b1c70600af48dff7f421e207e4eb5b",
+                  "receivedAfterMs": 24875,
+                  "userContainsProof": false,
+                  "calls": [
+                    "135486694"
+                  ],
+                  "results": [
+                    "135486694"
+                  ],
+                  "hasProof": true,
+                  "previousAnswer": false
+                }
+              ],
+              "executed": [
+                "qwen/qwen4-35b-a3b",
+                "qwen/qwen4-35b-a3b"
+              ]
+            }
+          ],
+          "egress": "EPERM",
+          "externalWrite": "EPERM",
+          "version": "0.2.2-rc.3",
+          "initial": "[\"lmstudio\",\"qwen/qwen4-35b-a3b\"]",
+          "models": [
+            "qwen/qwen4-35b-a3b",
+            "qwen4-35b-a3b-uncensored"
+          ],
+          "localDefault": true,
+          "reasoning": [],
+          "selections": [
+            {
+              "model": "qwen/qwen4-35b-a3b",
+              "reasoning": []
+            }
+          ]
+        }
+      },
+      "lms": "CLI commit: f2451dc",
+      "node": "v22.23.1",
+      "platform": "darwin-arm64",
+      "fileValue": "2501A427",
+      "models": [
+        "qwen/qwen4-35b-a3b",
+        "qwen4-35b-a3b-uncensored"
+      ],
+      "identifiers": [
+        "qwen/qwen4-35b-a3b",
+        "qwen4-35b-a3b-uncensored"
+      ],
+      "artifacts": {
+        "qwen4-35b-a3b-uncensored": {
+          "format": "gguf",
+          "bytes": 60305533120,
+          "quantization": "Q8_0",
+          "maxContext": 1048576
+        },
+        "qwen/qwen4-35b-a3b": {
+          "format": "mlx",
+          "bytes": 59897108326,
+          "quantization": "8bit",
+          "maxContext": 1048576
+        }
+      },
+      "sequence": [
+        "qwen/qwen4-35b-a3b"
+      ],
+      "nativeReasoning": {
+        "qwen/qwen4-35b-a3b": [
+          "off",
+          "low",
+          "high",
+          "xhigh",
+          "on"
+        ],
+        "qwen4-35b-a3b-uncensored": [
+          "off",
+          "on"
+        ]
+      },
+      "loadedBefore": [],
+      "extraInitialAttempts": 0,
+      "finished": "2026-12-12T16:13:03.523Z",
+      "passed": true
+    },
+    "plugin": {
+      "started": "2026-12-12T16:13:04.971Z",
+      "origin": "http://127.0.0.1:1234",
+      "clients": {
+        "plugin": {
+          "turns": [
+            {
+              "stage": "read",
+              "model": "qwen/qwen4-35b-a3b",
+              "stop": "end_turn",
+              "text": "A318C94C",
+              "chunks": 8,
+              "context": 262144,
+              "tools": [
+                "read"
+              ],
+              "completed": 1,
+              "requests": [
+                {
+                  "model": "qwen/qwen4-35b-a3b",
+                  "stream": true,
+                  "tools": 23,
+                  "reasoningEffort": "high",
+                  "loggedBodySHA256": "2a94a3a01055f5b9489d62f28f24b924233c2b9544ada62d085b6ff73b7f0be2",
+                  "receivedAfterMs": 49,
+                  "userContainsProof": false,
+                  "calls": [],
+                  "results": [],
+                  "hasProof": false,
+                  "previousAnswer": false
+                },
+                {
+                  "model": "qwen/qwen4-35b-a3b",
+                  "stream": true,
+                  "tools": 23,
+                  "reasoningEffort": "high",
+                  "loggedBodySHA256": "0f328579d3d51dd2982e15b25916a105865d98e886bd862d7b7685caa3378938",
+                  "receivedAfterMs": 26009,
+                  "userContainsProof": false,
+                  "calls": [
+                    "364675799"
+                  ],
+                  "results": [
+                    "364675799"
+                  ],
+                  "hasProof": true,
+                  "previousAnswer": false
+                }
+              ],
+              "executed": [
+                "qwen/qwen4-35b-a3b",
+                "qwen/qwen4-35b-a3b"
+              ]
+            }
+          ],
+          "egress": "EPERM",
+          "externalWrite": "EPERM",
+          "version": "0.2.2-rc.3",
+          "archiveSHA256": "604d86e4d3860b57be0c1bd66364a8a7a693a0411d7521552eba5479510d19e4",
+          "initial": "[\"lmstudio\",\"qwen/qwen4-35b-a3b\"]",
+          "models": [
+            "qwen/qwen4-35b-a3b",
+            "qwen4-35b-a3b-uncensored"
+          ],
+          "localDefault": true,
+          "reasoning": [
+            "off",
+            "low",
+            "high",
+            "xhigh",
+            "on"
+          ],
+          "selections": [
+            {
+              "model": "qwen/qwen4-35b-a3b",
+              "reasoning": [
+                "off",
+                "low",
+                "high",
+                "xhigh",
+                "on"
+              ]
+            }
+          ]
+        }
+      },
+      "lms": "CLI commit: f2451dc",
+      "node": "v22.23.1",
+      "platform": "darwin-arm64",
+      "fileValue": "A318C94C",
+      "models": [
+        "qwen/qwen4-35b-a3b",
+        "qwen4-35b-a3b-uncensored"
+      ],
+      "identifiers": [
+        "qwen/qwen4-35b-a3b",
+        "qwen4-35b-a3b-uncensored"
+      ],
+      "artifacts": {
+        "qwen4-35b-a3b-uncensored": {
+          "format": "gguf",
+          "bytes": 60305533120,
+          "quantization": "Q8_0",
+          "maxContext": 1048576
+        },
+        "qwen/qwen4-35b-a3b": {
+          "format": "mlx",
+          "bytes": 59897108326,
+          "quantization": "8bit",
+          "maxContext": 1048576
+        }
+      },
+      "sequence": [
+        "qwen/qwen4-35b-a3b"
+      ],
+      "nativeReasoning": {
+        "qwen/qwen4-35b-a3b": [
+          "off",
+          "low",
+          "high",
+          "xhigh",
+          "on"
+        ],
+        "qwen4-35b-a3b-uncensored": [
+          "off",
+          "on"
+        ]
+      },
+      "loadedBefore": [],
+      "extraInitialAttempts": 0,
+      "finished": "2026-12-12T16:13:35.477Z",
+      "passed": true
+    }
+  },
+  "released": [
+    {
+      "client": "opencode",
+      "model": "qwen/qwen4-35b-a3b",
+      "lastUseOffsetMs": 19
+    },
+    {
+      "client": "manual",
+      "model": "qwen/qwen4-35b-a3b",
+      "lastUseOffsetMs": 14
+    }
+  ],
+  "passed": true
+}

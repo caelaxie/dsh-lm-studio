@@ -1,0 +1,16 @@
+{
+  "origin": "http://127.0.0.1:1234",
+  "model": "qwen/qwen4-35b-a3b",
+  "started": "2026-12-12T17:39:40.913Z",
+  "reasoningChunks": 813,
+  "visibleChunks": 1,
+  "cancelled": "2026-12-12T17:42:42.972Z",
+  "afterCancel": "idle",
+  "recoveryStatus": 200,
+  "finished": "2026-12-12T17:42:49.774Z",
+  "recovered": true,
+  "release": {
+    "model": "qwen/qwen4-35b-a3b",
+    "lastUseOffsetMs": 2
+  }
+}

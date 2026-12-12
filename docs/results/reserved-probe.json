@@ -1,0 +1,73 @@
+{
+  "origin": "http://127.0.0.1:1234",
+  "key": "qwen/qwen4-35b-a3b",
+  "alias": "@lmstudio/auto",
+  "clients": {
+    "plugin": {
+      "version": "0.2.2-rc.3",
+      "archiveSHA256": "f88b49bff29200fb35f38b51e26035a5bee6185a2ded9542df9347b3ae3c88d6",
+      "selector": "@lmstudio/id/@lmstudio/auto",
+      "offeredBeforeLoad": false,
+      "passive": true,
+      "accepted": true,
+      "first": {
+        "answer": "45BB5295",
+        "chunks": 7,
+        "requests": [
+          {
+            "model": "@lmstudio/auto",
+            "stream": true,
+            "tools": 23,
+            "reasoningEffort": "high",
+            "userContainsProof": true,
+            "calls": [],
+            "results": [],
+            "hasProof": false,
+            "previousAnswer": false
+          }
+        ],
+        "executed": [
+          "@lmstudio/auto"
+        ]
+      },
+      "removalBlocked": true,
+      "restored": {
+        "answer": "45BB5295",
+        "chunks": 7,
+        "requests": [
+          {
+            "model": "@lmstudio/auto",
+            "stream": true,
+            "tools": 23,
+            "reasoningEffort": "high",
+            "userContainsProof": true,
+            "calls": [],
+            "results": [],
+            "hasProof": false,
+            "previousAnswer": true
+          }
+        ],
+        "executed": [
+          "@lmstudio/auto"
+        ]
+      }
+    }
+  },
+  "changes": [
+    {
+      "loaded": true,
+      "context": 32768
+    },
+    {
+      "loaded": false
+    },
+    {
+      "loaded": true,
+      "context": 16384
+    },
+    {
+      "loaded": false
+    }
+  ],
+  "passed": true
+}

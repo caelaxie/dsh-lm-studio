@@ -1,0 +1,46 @@
+{
+  "source": "LM Studio server log",
+  "timezone": "Asia/Shanghai",
+  "trial": 5,
+  "client": "opencode",
+  "stage": "recover",
+  "marker": "Trial-3a696c0b6f",
+  "serverEvents": [
+    {
+      "at": "2026-12-13 00:06:22",
+      "event": "[INFO][LM STUDIO SERVER] Client disconnected. Stopping generation... (If the model is busy processing the prompt, it will finish first.)"
+    },
+    {
+      "at": "2026-12-13 00:06:22",
+      "event": "POST /v1/chat/completions",
+      "call": "151483355",
+      "loggedBodySHA256": "8db42037943c810209794a37542d0d976690a88cd47ece6c28dd3eaa12d66412"
+    },
+    {
+      "at": "2026-12-13 00:06:22",
+      "event": "[INFO][qwen/qwen4-35b-a3b] Running chat completion on conversation with 10 messages."
+    },
+    {
+      "at": "2026-12-13 00:06:22",
+      "event": "[INFO][qwen/qwen4-35b-a3b] Finished streaming response"
+    },
+    {
+      "at": "2026-12-13 00:06:23",
+      "event": "[ERROR][qwen/qwen4-35b-a3b] The model has crashed without additional information. (Exit code: null). Error Data: n/a, Additional Data: n/a"
+    },
+    {
+      "at": "2026-12-13 00:06:25",
+      "event": "POST /v1/chat/completions",
+      "call": "151483355",
+      "loggedBodySHA256": "8db42037943c810209794a37542d0d976690a88cd47ece6c28dd3eaa12d66412"
+    },
+    {
+      "at": "2026-12-13 00:06:39",
+      "event": "[INFO][qwen/qwen4-35b-a3b] Running chat completion on conversation with 10 messages."
+    },
+    {
+      "at": "2026-12-13 00:06:57",
+      "event": "[INFO][qwen/qwen4-35b-a3b] Finished streaming response"
+    }
+  ]
+}

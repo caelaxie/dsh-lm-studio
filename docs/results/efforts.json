@@ -1,0 +1,116 @@
+{
+  "origin": "http://127.0.0.1:1234",
+  "prompt": "Reply exactly OK with no formatting or tools.",
+  "models": [
+    {
+      "model": "qwen/qwen4-35b-a3b",
+      "choices": [
+        "off",
+        "low",
+        "high",
+        "xhigh",
+        "on"
+      ],
+      "default": "high",
+      "turns": [
+        {
+          "choice": "off",
+          "sent": "none",
+          "answer": "OK",
+          "chunks": 1,
+          "stop": "end_turn",
+          "toolEvents": 0,
+          "stream": true,
+          "executed": [
+            "qwen/qwen4-35b-a3b"
+          ]
+        },
+        {
+          "choice": "low",
+          "sent": "low",
+          "answer": "OK",
+          "chunks": 1,
+          "stop": "end_turn",
+          "toolEvents": 0,
+          "stream": true,
+          "executed": [
+            "qwen/qwen4-35b-a3b"
+          ]
+        },
+        {
+          "choice": "high",
+          "sent": "high",
+          "answer": "OK",
+          "chunks": 1,
+          "stop": "end_turn",
+          "toolEvents": 0,
+          "stream": true,
+          "executed": [
+            "qwen/qwen4-35b-a3b"
+          ]
+        },
+        {
+          "choice": "xhigh",
+          "sent": "xhigh",
+          "answer": "OK",
+          "chunks": 1,
+          "stop": "end_turn",
+          "toolEvents": 0,
+          "stream": true,
+          "executed": [
+            "qwen/qwen4-35b-a3b"
+          ]
+        },
+        {
+          "choice": "on",
+          "sent": null,
+          "answer": "OK",
+          "chunks": 1,
+          "stop": "end_turn",
+          "toolEvents": 0,
+          "stream": true,
+          "executed": [
+            "qwen/qwen4-35b-a3b"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen4-35b-a3b-uncensored",
+      "choices": [
+        "off",
+        "on"
+      ],
+      "default": "on",
+      "turns": [
+        {
+          "choice": "off",
+          "sent": "none",
+          "answer": "OK",
+          "chunks": 1,
+          "stop": "end_turn",
+          "toolEvents": 0,
+          "stream": true,
+          "executed": [
+            "qwen4-35b-a3b-uncensored"
+          ]
+        },
+        {
+          "choice": "on",
+          "sent": null,
+          "answer": "OK",
+          "chunks": 1,
+          "stop": "end_turn",
+          "toolEvents": 0,
+          "stream": true,
+          "executed": [
+            "qwen4-35b-a3b-uncensored"
+          ]
+        }
+      ]
+    }
+  ],
+  "archiveSHA256": "c27d12e3b5a4bd28c04c3181546671f41518aae38ba518c4593fca31f14a46be",
+  "passed": true,
+  "finished": "2026-12-12T21:10:57.814Z"
+}

@@ -1,0 +1,5 @@
+Verified 66 tests, 240 client actions, controlled browser and upstream checks against c27d12e3b5a4bd28c04c3181546671f41518aae38ba518c4593fca31f14a46be
+Browser profiles: web, desktop
+Verified 2 retained rounds and one excluded active reasoning timeout before round 3
+Verified the controls, five rounds, reverse model order, live switching, recovery, web, headless and host checks against c27d12e3b5a4bd28c04c3181546671f41518aae38ba518c4593fca31f14a46be
+Verified cold starts, named instances, removal, post-cancel reload and concurrent sessions.

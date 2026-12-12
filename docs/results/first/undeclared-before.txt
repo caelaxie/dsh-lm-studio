@@ -1,0 +1,41 @@
+✖ a chat-only response cannot invoke an undeclared read after a model switch (19074.948333ms)
+✖ all calls must be declared before any tool in a group can commit (25.444042ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19425.797
+
+✖ failing tests:
+
+test at bench/stateful.test.mjs:414:1
+✖ a chat-only response cannot invoke an undeclared read after a model switch (19074.948333ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (bench/stateful.test.mjs:428:3)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /undeclared tool/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at test/stream.test.mjs:75:1
+✖ all calls must be declared before any tool in a group can commit (25.444042ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (test/stream.test.mjs:78:3)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /undeclared tool/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }

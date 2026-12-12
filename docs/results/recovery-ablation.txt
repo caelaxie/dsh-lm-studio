@@ -1,0 +1,15 @@
+Verified offline
+Verified unfinished
+Verified retry
+Verified disconnect
+Verified outage
+Verified recover
+direct host answer { matched: false, marker: false, containsProof: true, length: 2386 }
+same {"status":200,"matched":false,"marker":false,"containsProof":false,"length":96,"input":6247}
+hide-prior-reasoning {"status":200,"matched":false,"marker":false,"containsProof":false,"length":96,"input":6123}
+no-system {"status":200,"matched":true,"marker":false,"containsProof":true,"length":8,"input":5548}
+no-tools {"status":200,"matched":false,"marker":true,"containsProof":false,"length":104,"input":1121}
+no-counting {"status":200,"matched":true,"marker":false,"containsProof":true,"length":8,"input":6215}
+no-marker {"status":200,"matched":true,"marker":false,"containsProof":true,"length":8,"input":6077}
+simple {"status":200,"matched":true,"marker":false,"containsProof":true,"length":8,"input":6233}
+same-again {"status":200,"matched":false,"marker":false,"containsProof":false,"length":96,"input":6247}

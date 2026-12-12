@@ -1,0 +1,84 @@
+{
+  "origin": "http://127.0.0.1:1234",
+  "sequence": [
+    "qwen/qwen4-35b-a3b",
+    "qwen4-35b-a3b-uncensored"
+  ],
+  "clients": {
+    "opencode": {
+      "version": "opencode v2.5.1",
+      "acceptedBeforeCompletion": true,
+      "active": {
+        "model": "qwen/qwen4-35b-a3b",
+        "text": "364D8C1F",
+        "chunks": 1,
+        "previousAnswer": false,
+        "stream": true,
+        "executed": [
+          "qwen/qwen4-35b-a3b",
+          "qwen/qwen4-35b-a3b"
+        ]
+      },
+      "next": {
+        "model": "qwen4-35b-a3b-uncensored",
+        "text": "364D8C1F",
+        "chunks": 2,
+        "previousAnswer": true,
+        "stream": true,
+        "executed": [
+          "qwen4-35b-a3b-uncensored"
+        ]
+      }
+    },
+    "manual": {
+      "version": "0.2.2-rc.3",
+      "acceptedBeforeCompletion": true,
+      "active": {
+        "model": "qwen/qwen4-35b-a3b",
+        "text": "364D8C1F",
+        "chunks": 1,
+        "previousAnswer": false,
+        "stream": true,
+        "executed": [
+          "qwen/qwen4-35b-a3b"
+        ]
+      },
+      "next": {
+        "model": "qwen4-35b-a3b-uncensored",
+        "text": "364D8C1F",
+        "chunks": 1,
+        "previousAnswer": true,
+        "stream": true,
+        "executed": [
+          "qwen4-35b-a3b-uncensored"
+        ]
+      }
+    },
+    "plugin": {
+      "version": "0.2.2-rc.3",
+      "archiveSHA256": "604d86e4d3860b57be0c1bd66364a8a7a693a0411d7521552eba5479510d19e4",
+      "acceptedBeforeCompletion": true,
+      "active": {
+        "model": "qwen/qwen4-35b-a3b",
+        "text": "364D8C1F",
+        "chunks": 8,
+        "previousAnswer": false,
+        "stream": true,
+        "executed": [
+          "qwen/qwen4-35b-a3b"
+        ]
+      },
+      "next": {
+        "model": "qwen4-35b-a3b-uncensored",
+        "text": "364D8C1F",
+        "chunks": 8,
+        "previousAnswer": true,
+        "stream": true,
+        "executed": [
+          "qwen4-35b-a3b-uncensored"
+        ]
+      }
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,30 @@
+{
+  "origin": "http://127.0.0.1:1234",
+  "key": "qwen/qwen4-35b-a3b",
+  "alias": "dsh-test-276b1ae82939",
+  "clients": {
+    "opencode": {
+      "version": "opencode v2.5.1",
+      "offeredBeforeLoad": false,
+      "passive": false,
+      "accepted": false,
+      "errorCode": -32602,
+      "newSession": false,
+      "afterRestart": [
+        "lmstudio/qwen/qwen4-35b-a3b",
+        "lmstudio/qwen4-35b-a3b-uncensored"
+      ],
+      "restartOffered": false
+    }
+  },
+  "changes": [
+    {
+      "loaded": true,
+      "context": 32768
+    },
+    {
+      "loaded": false
+    }
+  ],
+  "passed": true
+}

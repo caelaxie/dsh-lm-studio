@@ -1,0 +1,45 @@
+original {
+  match: true,
+  counted: false,
+  started: true,
+  elapsedMs: 5806,
+  input: 851,
+  output: 7,
+  at: '2026-12-12T18:31:36.105Z'
+}
+plain {
+  match: true,
+  counted: false,
+  started: true,
+  elapsedMs: 3951,
+  input: 804,
+  output: 7,
+  at: '2026-12-12T18:31:40.056Z'
+}
+copy {
+  match: true,
+  counted: false,
+  started: true,
+  elapsedMs: 12153,
+  input: 3077,
+  output: 7,
+  at: '2026-12-12T18:31:52.210Z'
+}
+first {
+  match: false,
+  counted: false,
+  started: false,
+  elapsedMs: 24428,
+  input: 3052,
+  output: 128,
+  at: '2026-12-12T18:32:16.638Z'
+}
+count {
+  match: false,
+  counted: false,
+  started: false,
+  elapsedMs: 16153,
+  input: 758,
+  output: 128,
+  at: '2026-12-12T18:32:32.791Z'
+}

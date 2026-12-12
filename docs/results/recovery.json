@@ -1,0 +1,136 @@
+{
+  "origin": "http://127.0.0.1:1234",
+  "stages": [
+    {
+      "name": "offline",
+      "posts": 0,
+      "requests": [],
+      "executed": []
+    },
+    {
+      "name": "unfinished",
+      "posts": 1,
+      "withheldDone": true,
+      "requests": [
+        {
+          "model": "qwen/qwen4-35b-a3b",
+          "stream": true,
+          "tools": 23,
+          "reasoningEffort": "high",
+          "userContainsProof": false,
+          "calls": [],
+          "results": [],
+          "hasProof": false,
+          "previousAnswer": false
+        }
+      ],
+      "executed": [
+        "qwen/qwen4-35b-a3b"
+      ],
+      "toolCalls": 0
+    },
+    {
+      "name": "retry",
+      "posts": 3,
+      "results": [
+        "602732942",
+        "602732942"
+      ],
+      "requests": [
+        {
+          "model": "qwen/qwen4-35b-a3b",
+          "stream": true,
+          "tools": 23,
+          "reasoningEffort": "high",
+          "userContainsProof": false,
+          "calls": [],
+          "results": [],
+          "hasProof": false,
+          "previousAnswer": false
+        },
+        {
+          "model": "qwen/qwen4-35b-a3b",
+          "stream": true,
+          "tools": 23,
+          "reasoningEffort": "high",
+          "userContainsProof": false,
+          "calls": [
+            "602732942"
+          ],
+          "results": [
+            "602732942"
+          ],
+          "hasProof": true,
+          "previousAnswer": false
+        }
+      ],
+      "executed": [
+        "qwen/qwen4-35b-a3b",
+        "qwen/qwen4-35b-a3b"
+      ],
+      "completed": 1,
+      "answer": "72B09B9C"
+    },
+    {
+      "name": "disconnect",
+      "posts": 1,
+      "chunksBeforeDisconnect": 1,
+      "requests": [
+        {
+          "model": "qwen/qwen4-35b-a3b",
+          "stream": true,
+          "tools": 23,
+          "reasoningEffort": "high",
+          "userContainsProof": false,
+          "calls": [
+            "602732942"
+          ],
+          "results": [
+            "602732942"
+          ],
+          "hasProof": true,
+          "previousAnswer": true
+        }
+      ],
+      "executed": [
+        "qwen/qwen4-35b-a3b"
+      ]
+    },
+    {
+      "name": "outage",
+      "posts": 0,
+      "requests": [],
+      "executed": []
+    },
+    {
+      "name": "recover",
+      "posts": 1,
+      "reasoning": "none",
+      "requests": [
+        {
+          "model": "qwen/qwen4-35b-a3b",
+          "stream": true,
+          "tools": 23,
+          "reasoningEffort": "none",
+          "userContainsProof": false,
+          "calls": [
+            "602732942"
+          ],
+          "results": [
+            "602732942"
+          ],
+          "hasProof": true,
+          "previousAnswer": true
+        }
+      ],
+      "executed": [
+        "qwen/qwen4-35b-a3b"
+      ],
+      "exactAnswer": true,
+      "answer": "72B09B9C"
+    }
+  ],
+  "model": "qwen/qwen4-35b-a3b",
+  "archiveSHA256": "c27d12e3b5a4bd28c04c3181546671f41518aae38ba518c4593fca31f14a46be",
+  "passed": true
+}

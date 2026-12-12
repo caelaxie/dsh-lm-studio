@@ -1,0 +1,76 @@
+{
+  "origin": "http://127.0.0.1:1234",
+  "key": "qwen/qwen4-35b-a3b",
+  "alias": "dsh-test-aec456726fda",
+  "clients": {
+    "opencode": {
+      "version": "opencode v2.5.1",
+      "offeredBeforeLoad": false,
+      "passive": false,
+      "accepted": false,
+      "errorCode": -32602,
+      "newSession": false
+    },
+    "plugin": {
+      "version": "0.2.2-rc.3",
+      "archiveSHA256": "604d86e4d3860b57be0c1bd66364a8a7a693a0411d7521552eba5479510d19e4",
+      "offeredBeforeLoad": false,
+      "passive": true,
+      "accepted": true,
+      "first": {
+        "answer": "0DA30032",
+        "chunks": 7,
+        "requests": [
+          {
+            "model": "dsh-test-aec456726fda",
+            "stream": true,
+            "tools": 23,
+            "calls": [],
+            "results": [],
+            "hasProof": false,
+            "previousAnswer": false
+          }
+        ],
+        "executed": [
+          "dsh-test-aec456726fda"
+        ]
+      },
+      "removalBlocked": true,
+      "restored": {
+        "answer": "0DA30032",
+        "chunks": 7,
+        "requests": [
+          {
+            "model": "dsh-test-aec456726fda",
+            "stream": true,
+            "tools": 23,
+            "calls": [],
+            "results": [],
+            "hasProof": false,
+            "previousAnswer": true
+          }
+        ],
+        "executed": [
+          "dsh-test-aec456726fda"
+        ]
+      }
+    }
+  },
+  "changes": [
+    {
+      "loaded": true,
+      "context": 32768
+    },
+    {
+      "loaded": false
+    },
+    {
+      "loaded": true,
+      "context": 16384
+    },
+    {
+      "loaded": false
+    }
+  ],
+  "passed": true
+}

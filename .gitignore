@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+*.tgz
+!dist/dsh-lm-studio-*.tgz
+.DS_Store
+coverage/

@@ -1,0 +1,148 @@
+{
+  "origin": "http://127.0.0.1:1234",
+  "model": "qwen/qwen4-35b-a3b",
+  "level": "high",
+  "seed": 42,
+  "maxTokens": 128,
+  "cases": [
+    {
+      "prompt": "Write the numbers from 1 to 600 in order with a space between each. Start now. Use no tools.",
+      "observations": [
+        {
+          "sent": null,
+          "thoughtChunks": 105,
+          "answerChunks": 0,
+          "usage": {
+            "inputTokens": 48,
+            "outputTokens": 128,
+            "totalTokens": 176,
+            "reasoningTokens": 128
+          },
+          "stop": "max-tokens"
+        },
+        {
+          "sent": "high",
+          "thoughtChunks": 105,
+          "answerChunks": 0,
+          "usage": {
+            "inputTokens": 48,
+            "outputTokens": 128,
+            "totalTokens": 176,
+            "reasoningTokens": 128
+          },
+          "stop": "max-tokens"
+        },
+        {
+          "sent": "high",
+          "thoughtChunks": 105,
+          "answerChunks": 0,
+          "usage": {
+            "inputTokens": 48,
+            "outputTokens": 128,
+            "totalTokens": 176,
+            "reasoningTokens": 128
+          },
+          "stop": "max-tokens"
+        },
+        {
+          "sent": null,
+          "thoughtChunks": 105,
+          "answerChunks": 0,
+          "usage": {
+            "inputTokens": 48,
+            "outputTokens": 128,
+            "totalTokens": 176,
+            "reasoningTokens": 128
+          },
+          "stop": "max-tokens"
+        },
+        {
+          "sent": "none",
+          "thoughtChunks": 0,
+          "answerChunks": 83,
+          "usage": {
+            "inputTokens": 49,
+            "outputTokens": 128,
+            "totalTokens": 177,
+            "reasoningTokens": 0
+          },
+          "stop": "max-tokens"
+        }
+      ],
+      "stableOmission": true,
+      "stableExplicit": true,
+      "matchedDefault": true,
+      "matchedOff": false
+    },
+    {
+      "prompt": "Reply exactly OK with no formatting or tools.",
+      "observations": [
+        {
+          "sent": null,
+          "thoughtChunks": 31,
+          "answerChunks": 1,
+          "usage": {
+            "inputTokens": 31,
+            "outputTokens": 34,
+            "totalTokens": 65,
+            "reasoningTokens": 31
+          },
+          "stop": "stop"
+        },
+        {
+          "sent": "high",
+          "thoughtChunks": 31,
+          "answerChunks": 1,
+          "usage": {
+            "inputTokens": 31,
+            "outputTokens": 34,
+            "totalTokens": 65,
+            "reasoningTokens": 31
+          },
+          "stop": "stop"
+        },
+        {
+          "sent": "high",
+          "thoughtChunks": 31,
+          "answerChunks": 1,
+          "usage": {
+            "inputTokens": 31,
+            "outputTokens": 34,
+            "totalTokens": 65,
+            "reasoningTokens": 31
+          },
+          "stop": "stop"
+        },
+        {
+          "sent": null,
+          "thoughtChunks": 31,
+          "answerChunks": 1,
+          "usage": {
+            "inputTokens": 31,
+            "outputTokens": 34,
+            "totalTokens": 65,
+            "reasoningTokens": 31
+          },
+          "stop": "stop"
+        },
+        {
+          "sent": "none",
+          "thoughtChunks": 0,
+          "answerChunks": 1,
+          "usage": {
+            "inputTokens": 32,
+            "outputTokens": 2,
+            "totalTokens": 34,
+            "reasoningTokens": 0
+          },
+          "stop": "stop"
+        }
+      ],
+      "stableOmission": true,
+      "stableExplicit": true,
+      "matchedDefault": true,
+      "matchedOff": false
+    }
+  ],
+  "finished": "2026-12-12T15:22:09.275Z"
+}

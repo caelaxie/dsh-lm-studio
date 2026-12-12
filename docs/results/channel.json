@@ -1,0 +1,14 @@
+{
+  "source": "LM Studio server log",
+  "timezone": "Asia/Shanghai",
+  "client": "opencode",
+  "serverEvents": [
+    "[2026-12-13 00:06:22][INFO][LM STUDIO SERVER] Client disconnected. Stopping generation... (If the model is busy processing the prompt, it will finish first.)",
+    "[2026-12-13 00:06:22][INFO][qwen/qwen4-35b-a3b] Finished streaming response",
+    "[2026-12-13 00:06:22][DEBUG] libc++abi: terminating due to uncaught exception of type Napi::Error: Cannot send on a terminated channel.",
+    "[2026-12-13 01:36:27][INFO][LM STUDIO SERVER] Client disconnected. Stopping generation... (If the model is busy processing the prompt, it will finish first.)",
+    "[2026-12-13 01:36:27][INFO][qwen/qwen4-35b-a3b] Finished streaming response",
+    "[2026-12-13 01:36:27][DEBUG] libc++abi: terminating due to uncaught exception of type Napi::Error: Cannot send on a terminated channel."
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: The model disappeared after cancellation"
+}

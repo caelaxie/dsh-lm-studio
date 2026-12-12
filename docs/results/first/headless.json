@@ -1,0 +1,13 @@
+{
+  "archiveSHA256": "604d86e4d3860b57be0c1bd66364a8a7a693a0411d7521552eba5479510d19e4",
+  "model": "qwen/qwen4-35b-a3b",
+  "stream": true,
+  "answer": "LOCAL-ALPHA-29",
+  "usage": {
+    "inputTokens": 5857,
+    "outputTokens": 49,
+    "totalTokens": 5906,
+    "reasoningTokens": 40
+  },
+  "passed": true
+}

@@ -1,0 +1,15 @@
+{
+  "command": "node bench/real.mjs --repro-interruption",
+  "client": "opencode",
+  "error": "Error: No cancellation window",
+  "windowMs": 300000,
+  "observedReportWritten": "2026-12-12T16:59:03.904Z",
+  "timezone": "Asia/Shanghai",
+  "serverEvents": [
+    "[2026-12-13 00:53:51][INFO][qwen/qwen4-35b-a3b] Running chat completion on conversation with 2 messages.",
+    "[2026-12-13 00:53:51][INFO][qwen/qwen4-35b-a3b] Running chat completion on conversation with 2 messages.",
+    "[2026-12-13 00:54:42][INFO][qwen/qwen4-35b-a3b] Finished streaming response",
+    "[2026-12-13 00:59:03][INFO][LM STUDIO SERVER] Client disconnected. Stopping generation... (If the model is busy processing the prompt, it will finish first.)",
+    "[2026-12-13 00:59:03][INFO][qwen/qwen4-35b-a3b] Finished streaming response"
+  ]
+}
