@@ -8,7 +8,7 @@ Start LM Studio's local server with a downloaded chat model available on `127.0.
 
 For the latest published version, download the `.tgz` and `SHA256SUMS` from [GitHub Releases](https://github.com/caelaxie/dsh-lm-studio/releases). Run `shasum -a 256 -c SHA256SUMS` in the download directory. Substitute the downloaded archive path in the commands below.
 
-The npm package is `@caelaxie/dsh-lm-studio`. If you installed an earlier unscoped build, remove it with `dsh plugin --profile web remove dsh-lm-studio` before installing the scoped version. Substitute the profile you use.
+To install from npm, run `dsh plugin --profile web add @caelaxie/dsh-lm-studio`. If you installed an earlier unscoped build, remove it with `dsh plugin --profile web remove dsh-lm-studio` before installing the scoped version. Substitute the profile you use.
 
 The examples use the offline 0.1.0 archive included in this checkout. For Harness web, install and start the server.
 
@@ -81,7 +81,7 @@ On macOS with Harness installed, run `npm run test:host` to exercise fresh offli
 
 Use Conventional Commits on `main`. After CI passes, release-please opens or updates a release PR for changes such as `fix:` and `feat:`. Review and merge that PR to tag the version, attach the tested archive and checksum to the GitHub release, and publish the same archive to npm.
 
-For the first publication, add a short-lived granular npm write token for the `@caelaxie` scope with bypass 2FA as the repository Actions secret `NPM_TOKEN`. Revoke it and remove the secret after the first publish. Before the next release, [configure npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for `caelaxie/dsh-lm-studio`, workflow `release.yml`, with direct publishing enabled and the environment left blank. Subsequent versions use GitHub OIDC.
+The publish job uses GitHub OIDC. In the [npm trusted publisher settings](https://docs.npmjs.com/trusted-publishers/) for `@caelaxie/dsh-lm-studio`, use repository `caelaxie/dsh-lm-studio` and workflow `release.yml`. Enable direct publishing and leave the environment blank.
 
 If publishing fails, rerun the failed job. To recover a completed GitHub release later, run **CI and release** from its existing version tag. The workflow verifies the tag, package version and checksums before publishing.
 
