@@ -5,6 +5,6 @@ node_modules/
 !.env.example
 *.log
 *.tgz
-!dist/dsh-lm-studio-*.tgz
+!dist/caelaxie-dsh-lm-studio-*.tgz
 .DS_Store
 coverage/

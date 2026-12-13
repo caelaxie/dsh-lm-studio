@@ -1,6 +1,6 @@
 - insert:
     - id: lm-studio
-      name: dsh-lm-studio
+      name: '@caelaxie/dsh-lm-studio'
 - id: agent-default-model
   inject: [lmStudio]
   config:

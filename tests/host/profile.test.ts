@@ -44,7 +44,7 @@ test('offline directory install, reinstall, headless continuation and removal us
     if (!payload.tools) assert.match(String(payload.messages[0].content), /title/i)
   }
   assert(turns.at(-1)!.payload.messages.some(m => m.role === 'assistant' && m.content === 'OK ' + first))
-  await manage('remove', 'dsh-lm-studio')
+  await manage('remove', '@caelaxie/dsh-lm-studio')
   await assert.rejects(run('after removal'), error => error instanceof Error && 'stdout' in error && /DEEPSEEK_API_KEY/.test(String(error.stdout)))
   assert.equal(server.requests.length, count)
 })

@@ -8,29 +8,31 @@ Start LM Studio's local server with a downloaded chat model available on `127.0.
 
 For the latest published version, download the `.tgz` and `SHA256SUMS` from [GitHub Releases](https://github.com/caelaxie/dsh-lm-studio/releases). Run `shasum -a 256 -c SHA256SUMS` in the download directory. Substitute the downloaded archive path in the commands below.
 
+The npm package is `@caelaxie/dsh-lm-studio`. If you installed an earlier unscoped build, remove it with `dsh plugin --profile web remove dsh-lm-studio` before installing the scoped version. Substitute the profile you use.
+
 The examples use the offline 0.1.0 archive included in this checkout. For Harness web, install and start the server.
 
 ```sh
-dsh plugin --profile web add --offline "$PWD/dist/dsh-lm-studio-0.1.0.tgz"
+dsh plugin --profile web add --offline "$PWD/dist/caelaxie-dsh-lm-studio-0.1.0.tgz"
 dsh web
 ```
 
 For macOS Desktop, open DeepSeek Harness once to initialize its profile. Quit the app fully, run this command, then reopen it.
 
 ```sh
-dsh plugin --profile desktop add --offline "$PWD/dist/dsh-lm-studio-0.1.0.tgz"
+dsh plugin --profile desktop add --offline "$PWD/dist/caelaxie-dsh-lm-studio-0.1.0.tgz"
 ```
 
 For an Agent Client Protocol (ACP) client, install into its profile and restart the client that launches `dsh acp`.
 
 ```sh
-dsh plugin --profile acp add --offline "$PWD/dist/dsh-lm-studio-0.1.0.tgz"
+dsh plugin --profile acp add --offline "$PWD/dist/caelaxie-dsh-lm-studio-0.1.0.tgz"
 ```
 
 For one-shot tasks, use the headless profile.
 
 ```sh
-dsh plugin --profile headless add --offline "$PWD/dist/dsh-lm-studio-0.1.0.tgz"
+dsh plugin --profile headless add --offline "$PWD/dist/caelaxie-dsh-lm-studio-0.1.0.tgz"
 dsh headless "Reply exactly LOCAL. Use no tools."
 ```
 
@@ -58,7 +60,7 @@ The provider sends catalog and completion requests only to loopback. It never fa
 Replace `web` with the profile you installed into, then restart Harness. For Desktop, quit the app before removal.
 
 ```sh
-dsh plugin --profile web remove dsh-lm-studio
+dsh plugin --profile web remove @caelaxie/dsh-lm-studio
 ```
 
 ## Development
@@ -79,7 +81,7 @@ On macOS with Harness installed, run `npm run test:host` to exercise fresh offli
 
 Use Conventional Commits on `main`. After CI passes, release-please opens or updates a release PR for changes such as `fix:` and `feat:`. Review and merge that PR to tag the version, attach the tested archive and checksum to the GitHub release, and publish the same archive to npm.
 
-For the first publication, add a short-lived granular npm write token with bypass 2FA as the repository Actions secret `NPM_TOKEN`. Revoke it and remove the secret after the first publish. Before the next release, [configure npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for `caelaxie/dsh-lm-studio`, workflow `release.yml`, with direct publishing enabled and the environment left blank. Subsequent versions use GitHub OIDC.
+For the first publication, add a short-lived granular npm write token for the `@caelaxie` scope with bypass 2FA as the repository Actions secret `NPM_TOKEN`. Revoke it and remove the secret after the first publish. Before the next release, [configure npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for `caelaxie/dsh-lm-studio`, workflow `release.yml`, with direct publishing enabled and the environment left blank. Subsequent versions use GitHub OIDC.
 
 If publishing fails, rerun the failed job. To recover a completed GitHub release later, run **CI and release** from its existing version tag. The workflow verifies the tag, package version and checksums before publishing.
 

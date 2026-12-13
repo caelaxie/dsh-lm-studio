@@ -100,9 +100,9 @@ jobs:
           test "$(gh api "repos/$GH_REPO/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
           gh release view "$TAG" --json isDraft,isPrerelease | jq -e '(.isDraft or .isPrerelease) | not'
           sha256sum --check SHA256SUMS
-          archive="dsh-lm-studio-${TAG#v}.tgz"
+          archive="caelaxie-dsh-lm-studio-${TAG#v}.tgz"
           tar -xOzf "$archive" package/package.json | jq -e --arg version "${TAG#v}" \
-            '.name == "dsh-lm-studio" and .version == $version'
+            '.name == "@caelaxie/dsh-lm-studio" and .version == $version'
           for file in "$archive" SHA256SUMS; do
             if gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fxq "$file"; then
               gh release download "$TAG" --pattern "$file" --output - | cmp "$file" -
@@ -135,8 +135,8 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           sha256sum --check SHA256SUMS
-          archive="dsh-lm-studio-${TAG#v}.tgz"
-          status=$(curl -sS --retry 3 -o metadata.json -w '%{http_code}' https://registry.npmjs.org/dsh-lm-studio)
+          archive="caelaxie-dsh-lm-studio-${TAG#v}.tgz"
+          status=$(curl -sS --retry 3 -o metadata.json -w '%{http_code}' https://registry.npmjs.org/@caelaxie%2fdsh-lm-studio)
           case "$status" in
             404)
               if [[ -z "$NODE_AUTH_TOKEN" ]]; then

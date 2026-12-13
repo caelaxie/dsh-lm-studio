@@ -12,6 +12,11 @@ test('npm ships one runnable ESM entry and the declared Harness patch', async ()
     cwd: new URL('../', import.meta.url), encoding: 'utf8',
   })
   const [archive] = JSON.parse(output)
+  assert.equal(manifest.name, '@caelaxie/dsh-lm-studio')
+  assert.equal(manifest.publishConfig.access, 'public')
+  assert.equal(archive.filename, 'caelaxie-dsh-lm-studio-' + manifest.version + '.tgz')
+  const patch = readFileSync(new URL('../' + manifest.dsh.bundle.patch, import.meta.url), 'utf8')
+  assert(patch.includes("name: '" + manifest.name + "'"))
   const files = archive.files.map((file: { path: string }) => './' + file.path)
   assert.deepEqual(files.sort(), [
     './LICENSE', './README.md', './package.json', manifest.main, manifest.dsh.bundle.patch,
