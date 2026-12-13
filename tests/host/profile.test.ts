@@ -13,10 +13,23 @@ const source = fileURLToPath(new URL('../../', import.meta.url))
 async function profile(t: TestContext) {
   const home = isolatedHome()
   const server = await fixture()
-  t.after(async () => { await server.stop(); home.dispose() })
+  let client: ReturnType<typeof acp> | undefined
+  let existing: Awaited<ReturnType<typeof fixture>> | undefined
+  t.after(async () => {
+    try {
+      await client?.close()
+    } finally {
+      await Promise.all([server.stop(), existing?.stop()])
+      home.dispose()
+    }
+  })
   await home.verify()
   home.env.LM_STUDIO_PORT = server.port
-  return { home, server }
+  return {
+    home, server,
+    existingServer: async () => (existing = await fixture()),
+    connect: (patch: string) => (client = acp(home, 'dsh', 'acp', '--patch', patch)),
+  }
 }
 
 test('offline directory install, reinstall, headless continuation and removal use one isolated profile', async t => {
@@ -88,9 +101,8 @@ test('headless adoption uses the new process default and retains history in both
 })
 
 test('an existing pi-ai route named lmstudio stays selectable and keeps its own credentials', async t => {
-  const { home, server } = await profile(t)
-  const existing = await fixture()
-  t.after(() => existing.stop())
+  const { home, server, existingServer, connect } = await profile(t)
+  const existing = await existingServer()
   const patch = join(home.root, 'existing.yml')
   const route = {
     api: 'openai-completions', baseURL: 'http://127.0.0.1:' + existing.port + '/v1', apiKeyEnv: 'EXISTING_KEY',
@@ -100,8 +112,7 @@ test('an existing pi-ai route named lmstudio stays selectable and keeps its own 
   writeFileSync(patch, raw)
   home.env.EXISTING_KEY = 'existing'
   await home.install('acp')
-  const client = acp(home, 'dsh', 'acp', '--patch', patch)
-  t.after(() => client.close())
+  const client = connect(patch)
   await client.initialize()
   const opened = await client.open()
   const id = opened.sessionId
@@ -119,9 +130,8 @@ test('an existing pi-ai route named lmstudio stays selectable and keeps its own 
 })
 
 test('a user-selected provider stays the default and local authorization stays on loopback', async t => {
-  const { home, server } = await profile(t)
-  const existing = await fixture()
-  t.after(() => existing.stop())
+  const { home, server, existingServer, connect } = await profile(t)
+  const existing = await existingServer()
   const patch = join(home.root, 'user.yml')
   const route = {
     api: 'openai-completions', baseURL: 'http://127.0.0.1:' + existing.port + '/v1', apiKeyEnv: 'USER_KEY',
@@ -135,8 +145,7 @@ test('a user-selected provider stays the default and local authorization stays o
   home.env.LM_API_TOKEN = 'local-only'
   home.env.OPENAI_API_KEY = 'unrelated'
   await home.install('acp')
-  const client = acp(home, 'dsh', 'acp', '--patch', patch)
-  t.after(() => client.close())
+  const client = connect(patch)
   await client.initialize()
   const session = await client.open()
   assert.equal(selection(session).current, JSON.stringify(['preferred', 'chosen']))

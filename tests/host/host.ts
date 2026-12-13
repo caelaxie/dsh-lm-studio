@@ -57,6 +57,6 @@ export function isolatedHome() {
         socket.on('error', err => process.exit(err.code === 'EPERM' ? 0 : 4))
       `, join(source, 'package.json'))
     },
-    dispose() { rmSync(root, { recursive: true, force: true }) },
+    dispose() { rmSync(root, { recursive: true, force: true, maxRetries: 3 }) },
   }
 }

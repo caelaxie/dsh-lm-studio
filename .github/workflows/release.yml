@@ -48,7 +48,7 @@ jobs:
   host:
     name: Harness integration
     runs-on: macos-15
-    timeout-minutes: 25
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -63,7 +63,9 @@ jobs:
           version=$(node -p 'require("./package.json").devDependencies["@deepseek-ai/dsh-llm"]')
           npm install --prefix "$RUNNER_TEMP/harness" "@deepseek-ai/dsh@$version" pnpm@11.29.1
           echo "$RUNNER_TEMP/harness/node_modules/.bin" >> "$GITHUB_PATH"
-      - run: npm run test:host
+      - run: npm run build
+      - name: Run isolated Harness tests
+        run: node --test --test-reporter=tap --test-timeout=120000 --test-concurrency=1 tests/host/*.test.ts
 
   release:
     if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/tags/v'))
