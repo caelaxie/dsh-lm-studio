@@ -1,3 +1,4 @@
+import { setTimeout as delay } from 'node:timers/promises'
 import type { TestContext } from 'node:test'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -31,6 +32,17 @@ async function profile(t: TestContext) {
     connect: (patch: string) => (client = acp(home, 'dsh', 'acp', '--patch', patch)),
   }
 }
+
+test('headless waits for slow initial discovery before routing the first prompt', async t => {
+  const { home, server } = await profile(t)
+  server.beforeCatalog = async () => {
+    if (server.gets === 1) await delay(1000)
+  }
+  await home.install('headless')
+  const { stdout } = await home.exec('dsh', 'headless', '--json', 'local only')
+  assert.equal(JSON.parse(stdout.trim().split('\n').at(-1)!).text, 'OK ' + first)
+  assert.deepEqual(server.requests.filter(r => r.payload.tools).map(r => r.payload.model), [first])
+})
 
 test('offline directory install, reinstall, headless continuation and removal use one isolated profile', async t => {
   const { home, server } = await profile(t)

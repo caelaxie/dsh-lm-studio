@@ -8,7 +8,7 @@ import { localServer } from './http.js'
 import { chatRequest } from './messages.js'
 import { decodeStream } from './stream.js'
 import { configureAcp } from './acp.js'
-import { mountHarness } from './harness.js'
+import { configureSelection, mountHarness } from './harness.js'
 
 export const name = 'lm-studio'
 export const inject = ['llm']
@@ -85,6 +85,7 @@ class Studio extends LlmAdapter {
       this.routes = readCatalog(await this.server.catalog(signal))
       this.failure = undefined
     } catch (error) {
+      if (this.lifetime.signal.aborted) return
       this.failure = asFailure(error)
     }
     const state = JSON.stringify([this.failure?.code, ...this.routes.values()])
@@ -205,6 +206,7 @@ export function apply(ctx: Host) {
   const studio = new Studio(ctx)
   ctx.effect(() => () => studio.lifetime.abort())
   const ready = start(ctx, studio)
+  configureSelection(ctx, studio, ready)
   configureAcp(ctx, studio, ready)
   return ready
 }

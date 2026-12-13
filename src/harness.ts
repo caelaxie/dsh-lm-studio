@@ -102,21 +102,27 @@ function configureCompaction(ctx: Host, studio: Studio) {
   }
 }
 
-export async function mountHarness(ctx: Host, studio: Studio) {
-  const provider = providerId(ctx)
-  studio.provider = provider
-  const updatePolicies = configureCompaction(ctx, studio)
-  const registration = ctx.llm.registerAdapter([provider], studio)
-  ctx.on('agent/created', ({ agent, source, signal }) => {
+// Headless can create its first agent while the initial catalog request is in flight.
+export function configureSelection(ctx: Host, studio: Studio, ready: Promise<void>) {
+  ctx.on('agent/created', async ({ agent, source, signal }) => {
+    await ready
+    if (studio.lifetime.signal.aborted) return
     // Choose a local model per new session without owning the host's default service.
     const fresh = source === 'startup'
     const selection = agent.model.current()
     if ((fresh || ctx.get('headlessStartup')) && agent.session.header.origin !== 'subagent' &&
       selection?.provider === 'deepseek-official' && selection.model === 'deepseek-flash') {
-      agent.model.select({ provider, model: studio.defaultModel })
+      agent.model.select({ provider: studio.provider, model: studio.defaultModel })
     }
     return studio.initializeSelection(agent, fresh, signal)
   })
+}
+
+export async function mountHarness(ctx: Host, studio: Studio) {
+  const provider = providerId(ctx)
+  studio.provider = provider
+  const updatePolicies = configureCompaction(ctx, studio)
+  const registration = ctx.llm.registerAdapter([provider], studio)
   ctx.on('agent/request', async ({ agent, signal }, next) => {
     const config = await next()
     const previous = agent.session.requestHeader()?.config
