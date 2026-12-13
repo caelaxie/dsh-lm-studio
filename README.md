@@ -32,7 +32,7 @@ dsh plugin --profile headless add --offline "$PWD/dist/dsh-lm-studio-0.1.0.tgz"
 dsh headless "Reply exactly LOCAL. Use no tools."
 ```
 
-You can also link this checkout by passing `"$PWD"` in place of the archive. Keep the checkout in place while linked. Harness supplies the peer packages. The install needs no registry access. See [Harness’s profile and bundle guide](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/develop/basic/publish.md).
+After running `npm run build`, you can also link this checkout by passing `"$PWD"` in place of the archive. Keep the checkout in place while linked. Harness supplies the peer packages. The install needs no registry access. See [Harness’s profile and bundle guide](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/develop/basic/publish.md).
 
 ## Switch models
 
@@ -49,7 +49,7 @@ Web and ACP show live output. Harness headless JSON emits committed message text
 - If LM Studio requires authentication, supply its token in `LM_API_TOKEN` to the Harness process. If you changed the port, set `LM_STUDIO_PORT`. The host stays on IPv4 loopback.
 - If the context is too small for the agent instructions, tools, and history, increase the loaded context in LM Studio or start a shorter session.
 
-The provider sends catalog and completion requests only to loopback. It never falls back to another provider. Harness tools, telemetry, and other providers have their own network policies. For a fully isolated run, use the benchmark sandbox.
+The provider sends catalog and completion requests only to loopback. It never falls back to another provider. Harness tools, telemetry, and other providers have their own network policies.
 
 ## Remove
 
@@ -59,13 +59,19 @@ Replace `web` with the profile you installed into, then restart Harness. For Des
 dsh plugin --profile web remove dsh-lm-studio
 ```
 
-## Verify
+## Development
 
-From the source checkout, run `npm test` for protocol checks or `npm run bench:check` to verify the saved evidence. On macOS, run `node bench/run.mjs --controlled` to test fresh offline installs without loading a model.
+Use Node.js 22.19 or later. Vite builds the TypeScript source into a single ESM module in `lib/`. Harness supplies the runtime dependencies. Installing the archive above requires no build tools.
 
-Use `npm run bench` for one real comparison or `npm run bench:all` for the full comparison with two local tool-capable models. The harness launches OpenCode with a temporary home and project. It never installs an OpenCode plugin or edits OpenCode settings.
+```sh
+npm ci
+npm run typecheck
+npm test
+npm run build
+npm pack
+```
 
-See [benchmark instructions](docs/benchmark.md), [observed results](docs/results.md), and [provider behavior](docs/provider.md).
+On macOS with Harness installed, run `npm run test:host` to exercise fresh offline installations against a loopback test server. The tests use temporary profiles and compare multi-turn sessions against a manually configured Harness provider. They cover model changes, live streaming, tool calls, cancellation and recovery without loading a model.
 
 ## License
 
