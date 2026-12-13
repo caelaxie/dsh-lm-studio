@@ -3,6 +3,18 @@
   "version": "0.1.0",
   "license": "Apache-2.0",
   "description": "Discover and run local LM Studio models in DeepSeek Harness.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/caelaxie/dsh-lm-studio.git"
+  },
+  "homepage": "https://github.com/caelaxie/dsh-lm-studio#readme",
+  "bugs": {
+    "url": "https://github.com/caelaxie/dsh-lm-studio/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "type": "module",
   "main": "./lib/index.js",
   "exports": {

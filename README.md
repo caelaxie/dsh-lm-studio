@@ -6,7 +6,9 @@ Run local chat models in Harness with no provider file, model list, dummy key, o
 
 Start LM Studio's local server with a downloaded chat model available on `127.0.0.1:1234`. Use a tool-capable model for agent tasks. The plugin prefers loaded models, then models with tools, then the first ID in lexical order. LM Studio controls model loading and eviction. See [LM Studio’s model loading guide](https://lmstudio.ai/docs/developer/core/ttl-and-auto-evict).
 
-From this directory, run the command for your profile. For Harness web, install and start the server.
+For the latest published version, download the `.tgz` and `SHA256SUMS` from [GitHub Releases](https://github.com/caelaxie/dsh-lm-studio/releases). Run `shasum -a 256 -c SHA256SUMS` in the download directory. Substitute the downloaded archive path in the commands below.
+
+The examples use the offline 0.1.0 archive included in this checkout. For Harness web, install and start the server.
 
 ```sh
 dsh plugin --profile web add --offline "$PWD/dist/dsh-lm-studio-0.1.0.tgz"
@@ -72,6 +74,14 @@ npm pack
 ```
 
 On macOS with Harness installed, run `npm run test:host` to exercise fresh offline installations against a loopback test server. The tests use temporary profiles and compare multi-turn sessions against a manually configured Harness provider. They cover model changes, live streaming, tool calls, cancellation and recovery without loading a model.
+
+## Releases
+
+Use Conventional Commits on `main`. After CI passes, release-please opens or updates a release PR for changes such as `fix:` and `feat:`. Review and merge that PR to tag the version, attach the tested archive and checksum to the GitHub release, and publish the same archive to npm.
+
+For the first publication, add a short-lived granular npm write token with bypass 2FA as the repository Actions secret `NPM_TOKEN`. Revoke it and remove the secret after the first publish. Before the next release, [configure npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for `caelaxie/dsh-lm-studio`, workflow `release.yml`, with direct publishing enabled and the environment left blank. Subsequent versions use GitHub OIDC.
+
+If publishing fails, rerun the failed job. To recover a completed GitHub release later, run **CI and release** from its existing version tag. The workflow verifies the tag, package version and checksums before publishing.
 
 ## License
 

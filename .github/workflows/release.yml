@@ -1,0 +1,160 @@
+name: CI and release
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  # Retry a failed upload or npm publish by running from an existing release tag.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        node: ['22.19.0', '24']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Pack the tested build
+        if: matrix.node == '24'
+        run: |
+          mkdir artifacts
+          npm pack --ignore-scripts --offline --pack-destination artifacts
+          cd artifacts
+          sha256sum *.tgz > SHA256SUMS
+          npm publish ./*.tgz --ignore-scripts --dry-run
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.node == '24' && github.event_name != 'pull_request'
+        with:
+          name: npm-package
+          path: artifacts/
+          if-no-files-found: error
+
+  host:
+    name: Harness integration
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Install the matching Harness CLI outside the plugin
+        run: |
+          version=$(node -p 'require("./package.json").devDependencies["@deepseek-ai/dsh-llm"]')
+          npm install --prefix "$RUNNER_TEMP/harness" "@deepseek-ai/dsh@$version" pnpm@11.29.1
+          echo "$RUNNER_TEMP/harness/node_modules/.bin" >> "$GITHUB_PATH"
+      - run: npm run test:host
+
+  release:
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/tags/v'))
+    needs: [check, host]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: release-please-main
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      tag: ${{ steps.assets.outputs.tag }}
+    steps:
+      - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
+        id: release
+        if: github.event_name == 'push'
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: steps.release.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch'
+        with:
+          name: npm-package
+      - name: Verify the release commit and attach the tested archive
+        id: assets
+        if: steps.release.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ steps.release.outputs.tag_name || github.ref_name }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(gh api "repos/$GH_REPO/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
+          gh release view "$TAG" --json isDraft,isPrerelease | jq -e '(.isDraft or .isPrerelease) | not'
+          sha256sum --check SHA256SUMS
+          archive="dsh-lm-studio-${TAG#v}.tgz"
+          tar -xOzf "$archive" package/package.json | jq -e --arg version "${TAG#v}" \
+            '.name == "dsh-lm-studio" and .version == $version'
+          for file in "$archive" SHA256SUMS; do
+            if gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fxq "$file"; then
+              gh release download "$TAG" --pattern "$file" --output - | cmp "$file" -
+            else
+              gh release upload "$TAG" "$file"
+            fi
+          done
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: release
+    if: needs.release.outputs.tag != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: npm-${{ needs.release.outputs.tag }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm-package
+      - name: Publish the verified release to npm
+        env:
+          TAG: ${{ needs.release.outputs.tag }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          sha256sum --check SHA256SUMS
+          archive="dsh-lm-studio-${TAG#v}.tgz"
+          status=$(curl -sS --retry 3 -o metadata.json -w '%{http_code}' https://registry.npmjs.org/dsh-lm-studio)
+          case "$status" in
+            404)
+              if [[ -z "$NODE_AUTH_TOKEN" ]]; then
+                echo "::error::Set NPM_TOKEN for the first publish and rerun this job."
+                exit 1
+              fi
+              echo '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}' > "$RUNNER_TEMP/npmrc"
+              export NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/npmrc"
+              ;;
+            200)
+              unset NODE_AUTH_TOKEN
+              if jq -e --arg v "${TAG#v}" '.versions[$v]' metadata.json > /dev/null; then
+                integrity="sha512-$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)"
+                jq -e --arg v "${TAG#v}" --arg hash "$integrity" '.versions[$v].dist.integrity == $hash' metadata.json
+                echo "This exact archive is already published."
+                exit 0
+              fi
+              ;;
+            *) echo "::error::npm registry returned HTTP $status"; exit 1 ;;
+          esac
+          npm publish "./$archive" --ignore-scripts --access public --provenance
