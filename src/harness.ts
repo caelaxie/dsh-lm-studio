@@ -1,6 +1,5 @@
 import type { LlmRuntime, LlmAdapter, ImageBlock, StreamChunk } from '@deepseek-ai/dsh-llm'
 import type { Studio } from './index.js'
-import { liveAcp } from './acp.js'
 
 type Selection = { provider: string, model: string }
 type Session = {
@@ -38,7 +37,8 @@ export interface Host {
     readImageRequest(ref: ImageBlock['attachment'], target: ReturnType<LlmAdapter['imageRequestTarget']>,
       signal: AbortSignal): Promise<{ data: Uint8Array, mediaType: string }>
   } | undefined
-  provide(name: 'lmStudio', service: { provider: string, defaultModel: string }): void
+  get(name: 'headlessStartup'): unknown
+  get(name: 'loader'): { entries(): Iterable<{ options: { name: string }, fiber?: Fiber }> } | undefined
   emit(name: 'llm/models-updated', provider: string): void
   on(name: 'internal/config', fn: (fiber: Fiber, next: () => Config) => Config, options: { prepend: boolean }): void
   on(name: 'internal/status', fn: (fiber: Fiber) => void): void
@@ -64,21 +64,16 @@ function policyWindows(studio: Studio) {
   return windows
 }
 
-function configureHarness(ctx: Host, studio: Studio) {
+function configureCompaction(ctx: Host, studio: Studio) {
   const { provider } = studio
-  let stream: ReturnType<typeof liveAcp> | undefined
   const fibers = new Set<Fiber>()
   let windows = policyWindows(studio)
+  // Compaction may already be running when a bundle is enabled in a live profile.
+  for (const entry of ctx.get('loader')?.entries() ?? []) {
+    if (entry.options.name === '@deepseek-ai/dsh-compaction-basic' && entry.fiber) fibers.add(entry.fiber)
+  }
   ctx.on('internal/config', (fiber, next) => {
     const config = next()
-    if (fiber.entry?.options.name === '@deepseek-ai/dsh-acp') {
-      const initial = config?.provider === 'deepseek-official' && config.model === 'deepseek-v4-flash'
-      return {
-        ...config,
-        ...(initial && { provider, model: studio.defaultModel }),
-        stream: config?.stream ?? (stream ??= liveAcp(ctx, provider)),
-      }
-    }
     if (fiber.entry?.options.name !== '@deepseek-ai/dsh-compaction-basic') return config
     fibers.add(fiber)
     const modelPolicies = [...(config?.modelPolicies ?? [])]
@@ -96,9 +91,9 @@ function configureHarness(ctx: Host, studio: Studio) {
   ctx.on('internal/status', fiber => {
     if (fiber.uid === null) fibers.delete(fiber)
   })
-  return async () => {
+  return async (force = false) => {
     const next = policyWindows(studio)
-    if (next.size === windows.size && [...next].every(([id, window]) => windows.get(id) === window)) return
+    if (!force && next.size === windows.size && [...next].every(([id, window]) => windows.get(id) === window)) return
     windows = next
     for (const fiber of [...fibers]) {
       if (fiber.uid === null) fibers.delete(fiber)
@@ -107,12 +102,21 @@ function configureHarness(ctx: Host, studio: Studio) {
   }
 }
 
-export function mountHarness(ctx: Host, studio: Studio) {
+export async function mountHarness(ctx: Host, studio: Studio) {
   const provider = providerId(ctx)
   studio.provider = provider
-  const updatePolicies = configureHarness(ctx, studio)
+  const updatePolicies = configureCompaction(ctx, studio)
   const registration = ctx.llm.registerAdapter([provider], studio)
-  ctx.on('agent/created', ({ agent, source, signal }) => studio.initializeSelection(agent, source === 'startup', signal))
+  ctx.on('agent/created', ({ agent, source, signal }) => {
+    // Choose a local model per new session without owning the host's default service.
+    const fresh = source === 'startup'
+    const selection = agent.model.current()
+    if ((fresh || ctx.get('headlessStartup')) && agent.session.header.origin !== 'subagent' &&
+      selection?.provider === 'deepseek-official' && selection.model === 'deepseek-flash') {
+      agent.model.select({ provider, model: studio.defaultModel })
+    }
+    return studio.initializeSelection(agent, fresh, signal)
+  })
   ctx.on('agent/request', async ({ agent, signal }, next) => {
     const config = await next()
     const previous = agent.session.requestHeader()?.config
@@ -121,10 +125,7 @@ export function mountHarness(ctx: Host, studio: Studio) {
     }
     return config
   })
-  ctx.provide('lmStudio', {
-    provider,
-    defaultModel: studio.defaultModel,
-  })
+  await updatePolicies(true)
   return async () => {
     await updatePolicies()
     if (studio.lifetime.signal.aborted) return

@@ -1,4 +1,5 @@
 import type { AnyMessage, JsonRpcId } from '@agentclientprotocol/sdk'
+import type { Studio } from './index.js'
 import type { Host } from './harness.js'
 import { createRequire } from 'node:module'
 import { Readable, Writable } from 'node:stream'
@@ -8,12 +9,30 @@ type Blocks = Map<number, { sessionUpdate: string, text: string }>
 type Prompt = { id: JsonRpcId, committed: Map<string, Blocks>, blocks?: Blocks, messageId?: string }
 type Update = { sessionId: string, update: { messageId: string, sessionUpdate: string, content?: { text?: string } } }
 
-export function liveAcp(ctx: Host, provider: string) {
+// Bind stdio before discovery yields to the ACP plugin. Its initialize request
+// must see the final provider ID and the selected model's vision capabilities.
+export function configureAcp(ctx: Host, studio: Studio, ready: Promise<void>) {
+  let stream: ReturnType<typeof liveAcp> | undefined
+  ctx.on('internal/config', (fiber, next) => {
+    const config = next()
+    if (fiber.entry?.options.name !== '@deepseek-ai/dsh-acp') return config
+    const initial = config?.provider === 'deepseek-official' && config.model === 'deepseek-v4-flash'
+    return {
+      ...config,
+      get provider() { return initial ? studio.provider : config?.provider },
+      get model() { return initial ? studio.defaultModel : config?.model },
+      stream: config?.stream ?? (stream ??= liveAcp(ctx, studio, ready)),
+    }
+  }, { prepend: true })
+}
+
+function liveAcp(ctx: Host, studio: Studio, ready: Promise<void>) {
   const { ndJsonStream }: typeof import('@agentclientprotocol/sdk') = createRequire(import.meta.url)('@agentclientprotocol/sdk')
   const transport = ndJsonStream(Writable.toWeb(process.stdout), Readable.toWeb(process.stdin) as ReadableStream<Uint8Array>)
   const output = transport.writable.getWriter()
   const prompts = new Map<string, Prompt>()
   const readable = transport.readable.pipeThrough(new TransformStream<AnyMessage, AnyMessage>({
+    start: () => ready,
     transform(request, controller) {
       if ('method' in request && request.method === 'session/prompt' && 'id' in request && request.id != null) {
         const id = (request.params as { sessionId?: string })?.sessionId
@@ -25,7 +44,7 @@ export function liveAcp(ctx: Host, provider: string) {
 
   ctx.on('agent/assistant-stream', ({ agent: { session }, frame }) => {
     const prompt = prompts.get(session.id)
-    if (!prompt || session.header.origin === 'subagent' || session.requestContext()?.provider !== provider) return
+    if (!prompt || session.header.origin === 'subagent' || session.requestContext()?.provider !== studio.provider) return
     if (frame.type === 'start') {
       prompt.blocks = new Map()
       prompt.messageId = randomUUID()
@@ -47,7 +66,7 @@ export function liveAcp(ctx: Host, provider: string) {
     if (event.type !== 'assistant/message') return
     const prompt = prompts.get(session.id)
     const { message } = event.data
-    if (prompt?.blocks?.size && message.source.provider === provider) {
+    if (prompt?.blocks?.size && message.source.provider === studio.provider) {
       prompt.committed.set(message.id, prompt.blocks)
     }
   })

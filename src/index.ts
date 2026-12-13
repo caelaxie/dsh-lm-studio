@@ -7,6 +7,7 @@ import { automatic, instanceName, modelInfo, readCatalog } from './catalog.js'
 import { localServer } from './http.js'
 import { chatRequest } from './messages.js'
 import { decodeStream } from './stream.js'
+import { configureAcp } from './acp.js'
 import { mountHarness } from './harness.js'
 
 export const name = 'lm-studio'
@@ -200,13 +201,19 @@ class Studio extends LlmAdapter {
   }
 }
 
-export async function apply(ctx: Host) {
+export function apply(ctx: Host) {
   const studio = new Studio(ctx)
   ctx.effect(() => () => studio.lifetime.abort())
+  const ready = start(ctx, studio)
+  configureAcp(ctx, studio, ready)
+  return ready
+}
+
+async function start(ctx: Host, studio: Studio) {
   await studio.refresh()
   if (studio.lifetime.signal.aborted) return
   studio.defaultModel = studio.routes.keys().next().value ?? automatic
-  studio.publish = mountHarness(ctx, studio)
+  studio.publish = await mountHarness(ctx, studio)
   const timer = setInterval(() => {
     void studio.refresh().catch(error => {
       if (!studio.lifetime.signal.aborted) ctx.logger.warn('LM Studio catalog update failed: %s', error.message)

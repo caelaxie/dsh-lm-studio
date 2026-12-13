@@ -1,12 +1,3 @@
 - insert:
     - id: lm-studio
       name: '@caelaxie/dsh-lm-studio'
-- id: agent-default-model
-  inject: [lmStudio]
-  config:
-    provider: !!js ctx.lmStudio.provider
-    model: !!js ctx.lmStudio.defaultModel
-- id: agent
-  inject: [lmStudio]
-- id: compaction-basic
-  inject: [lmStudio]

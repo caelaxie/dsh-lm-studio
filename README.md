@@ -6,33 +6,38 @@ Run local chat models in Harness with no provider file, model list, dummy key, o
 
 Start LM Studio's local server with a downloaded chat model available on `127.0.0.1:1234`. Use a tool-capable model for agent tasks. The plugin prefers loaded models, then models with tools, then the first ID in lexical order. LM Studio controls model loading and eviction. See [LM Studio’s model loading guide](https://lmstudio.ai/docs/developer/core/ttl-and-auto-evict).
 
-For the latest published version, download the `.tgz` and `SHA256SUMS` from [GitHub Releases](https://github.com/caelaxie/dsh-lm-studio/releases). Run `shasum -a 256 -c SHA256SUMS` in the download directory. Substitute the downloaded archive path in the commands below.
+For offline installation, download the `.tgz` and `SHA256SUMS` from [GitHub Releases](https://github.com/caelaxie/dsh-lm-studio/releases). In the download directory, verify the archive and set its path for the commands below.
+
+```sh
+shasum -a 256 -c SHA256SUMS
+archive="$PWD/$(awk '/\.tgz$/ {print $2; exit}' SHA256SUMS)"
+```
 
 To install from npm, run `dsh plugin --profile web add @caelaxie/dsh-lm-studio`. If you installed an earlier unscoped build, remove it with `dsh plugin --profile web remove dsh-lm-studio` before installing the scoped version. Substitute the profile you use.
 
-The examples use the offline 0.1.0 archive included in this checkout. For Harness web, install and start the server.
+For Harness web, install and start the server.
 
 ```sh
-dsh plugin --profile web add --offline "$PWD/dist/caelaxie-dsh-lm-studio-0.1.0.tgz"
+dsh plugin --profile web add --offline "$archive"
 dsh web
 ```
 
 For macOS Desktop, open DeepSeek Harness once to initialize its profile. Quit the app fully, run this command, then reopen it.
 
 ```sh
-dsh plugin --profile desktop add --offline "$PWD/dist/caelaxie-dsh-lm-studio-0.1.0.tgz"
+dsh plugin --profile desktop add --offline "$archive"
 ```
 
 For an Agent Client Protocol (ACP) client, install into its profile and restart the client that launches `dsh acp`.
 
 ```sh
-dsh plugin --profile acp add --offline "$PWD/dist/caelaxie-dsh-lm-studio-0.1.0.tgz"
+dsh plugin --profile acp add --offline "$archive"
 ```
 
 For one-shot tasks, use the headless profile.
 
 ```sh
-dsh plugin --profile headless add --offline "$PWD/dist/caelaxie-dsh-lm-studio-0.1.0.tgz"
+dsh plugin --profile headless add --offline "$archive"
 dsh headless "Reply exactly LOCAL. Use no tools."
 ```
 
@@ -47,6 +52,8 @@ In ACP, use the returned `model` option values with `session/set_config_option`.
 Web and ACP show live output. Harness headless JSON emits committed message text. With `--session-id`, a new headless process uses the current default model and retains the session history.
 
 ## Recover
+
+If you disabled LM Studio on plugin version 0.2.0 or earlier and lost the model picker, leave the **bundle** off in Plugins and fully quit and reopen Harness. In web mode, restart the Harness server. Then select an available model. Disabling just the individual plugin entry on these versions can leave the bundle’s dependencies active.
 
 - If the server is down, start it and retry in the same session. A session opened offline shows **LM Studio (automatic)** until a model becomes available.
 - If a selected model disappears, load it again or select another. An open session keeps the original selection until you change it.
